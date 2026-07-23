@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="منصة عربية لإدارة المبادرات الشبابية" />
+    <title>منصة مقدمي البرامج الشبابية</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand-block">
+        <p class="brand-kicker">منصة إلكترونية</p>
+        <h1>منصة لمساعدة مقدمي البرامج الشبابية</h1>
+        <p class="brand-subtitle">مقدمة من مصعب الهاشمي، لا تنسوه من دعواتكم</p>
+      </div>
+      <nav class="main-nav" aria-label="التنقل بين أقسام المنصة">
+        <button class="nav-link active" type="button" data-section="dashboard" aria-current="page" aria-controls="section-dashboard">لوحة التحكم</button>
+        <button class="nav-link" type="button" data-section="initiative" aria-controls="section-initiative">بيانات المبادرة</button>
+        <button class="nav-link" type="button" data-section="teams" aria-controls="section-teams">الفرق</button>
+        <button class="nav-link" type="button" data-section="tasks" aria-controls="section-tasks">المهام</button>
+        <button class="nav-link" type="button" data-section="students" aria-controls="section-students">الطلاب والنقاط</button>
+        <button class="nav-link" type="button" data-section="timeline" aria-controls="section-timeline">الجدول الزمني</button>
+        <button class="nav-link" type="button" data-section="achievements" aria-controls="section-achievements">الإنجازات</button>
+        <button class="nav-link" type="button" data-section="report" aria-controls="section-report">لوحة الصدارة</button>
+      </nav>
+    </header>
+
+    <main class="app-main">
+      <section id="section-dashboard" class="page-section" data-section="dashboard" aria-labelledby="dashboard-title">
+        <div class="hero-card">
+          <div>
+            <p class="section-kicker">مرحبا بك في المنصة</p>
+            <h2 id="dashboard-title">لوحة التحكم</h2>
+            <p>هذه المنصة العربية تساعدك على تتبع المبادرات الشبابية، الطلاب، المهام، والإنجازات من مكان واحد.</p>
+          </div>
+          <button id="setup-initiative-btn" class="primary-btn" type="button">إعداد المبادرة</button>
+        </div>
+
+        <div class="summary-grid" aria-label="ملخص المبادرة">
+          <article class="summary-card">
+            <p class="summary-label">عدد الفرق</p>
+            <strong id="summary-teams">0</strong>
+          </article>
+          <article class="summary-card">
+            <p class="summary-label">عدد الطلاب</p>
+            <strong id="summary-students">0</strong>
+          </article>
+          <article class="summary-card">
+            <p class="summary-label">إجمالي المهام</p>
+            <strong id="summary-tasks">0</strong>
+          </article>
+          <article class="summary-card">
+            <p class="summary-label">المهام المكتملة</p>
+            <strong id="summary-completed">0</strong>
+          </article>
+        </div>
+
+        <section class="card progress-card" aria-labelledby="progress-title">
+          <div class="card-title-row">
+            <h3 id="progress-title">التقدم العام</h3>
+            <span id="progress-label">0%</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <span id="progress-bar"></span>
+          </div>
+          <p class="progress-caption">يتم تحديث التقدم بناءً على البيانات التي تُضاف إلى المنصة.</p>
+        </section>
+
+        <section class="card" aria-labelledby="dashboard-empty-title">
+          <div class="empty-state">
+            <h3 id="dashboard-empty-title">لا توجد بيانات بعد</h3>
+            <p>ابدأ بإضافة طالب أو مهمة نقاط لبدء بناء لوحة التحكم الخاصة بك.</p>
+          </div>
+        </section>
+      </section>
+
+      <section id="section-initiative" class="page-section" data-section="initiative" hidden aria-labelledby="initiative-title">
+        <div class="section-header">
+          <h2 id="initiative-title">بيانات المبادرة</h2>
+          <p>سيتم إضافة بيانات المبادرة لاحقًا في المرحلة القادمة.</p>
+        </div>
+        <div class="card">
+          <div class="empty-state">
+            <h3>قريبا</h3>
+            <p>ستظهر هنا معلومات المبادرة، الهدف، والوصف الرئيسي.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-teams" class="page-section" data-section="teams" hidden aria-labelledby="teams-title">
+        <div class="section-header">
+          <h2 id="teams-title">الفرق</h2>
+          <p>أنشئ الفرق وأضف مهام النقاط الخاصة بها ثم تابع النتائج مباشرة.</p>
+        </div>
+
+        <div class="card">
+          <h3>إضافة فريق</h3>
+          <form id="team-form" class="inline-form">
+            <label class="sr-only" for="team-name">اسم الفريق</label>
+            <input id="team-name" name="teamName" type="text" inputmode="text" autocomplete="off" placeholder="مثال: فريق الإبداع" />
+            <button type="submit" class="primary-btn">إضافة فريق</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>إضافة مهمة نقاط للفرق</h3>
+          <form id="team-point-task-form" class="inline-form">
+            <label class="sr-only" for="team-point-task-title">اسم المهمة</label>
+            <input id="team-point-task-title" name="teamPointTaskTitle" type="text" inputmode="text" autocomplete="off" placeholder="مثال: حضور التدريب" />
+            <button type="submit" class="primary-btn">إضافة مهمة نقاط للفرق</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="table-wrapper">
+            <table class="points-table">
+              <thead id="teams-table-head"></thead>
+              <tbody id="teams-table-body"></tbody>
+            </table>
+          </div>
+          <div id="teams-empty-state" class="empty-state"></div>
+        </div>
+      </section>
+
+      <section id="section-tasks" class="page-section" data-section="tasks" hidden aria-labelledby="tasks-title">
+        <div class="section-header">
+          <h2 id="tasks-title">المهام</h2>
+          <p>أضف المهام العامة للمبادرة ثم تابع إنجازها.</p>
+        </div>
+        <div class="card">
+          <h3>إضافة مهمة</h3>
+          <form id="general-task-form" class="inline-form">
+            <label class="sr-only" for="general-task-title">عنوان المهمة</label>
+            <input id="general-task-title" name="generalTaskTitle" type="text" inputmode="text" autocomplete="off" placeholder="مثال: تجهيز المكان" />
+            <button type="submit" class="primary-btn">إضافة مهمة</button>
+          </form>
+        </div>
+        <div class="card">
+          <div id="general-tasks-list" class="task-list"></div>
+          <div id="general-tasks-empty-state" class="empty-state"></div>
+        </div>
+      </section>
+
+      <section id="section-students" class="page-section" data-section="students" hidden aria-labelledby="students-title">
+        <div class="section-header">
+          <h2 id="students-title">الطلاب والنقاط</h2>
+          <p>أضف الطلاب ومهام النقاط ثم تابع النتائج مباشرة.</p>
+        </div>
+
+        <div class="card">
+          <h3>إضافة طالب</h3>
+          <form id="student-form" class="inline-form">
+            <label class="sr-only" for="student-name">اسم الطالب</label>
+            <input id="student-name" name="studentName" type="text" inputmode="text" autocomplete="off" placeholder="مثال: سارة أحمد" />
+            <button type="submit" class="primary-btn">إضافة طالب</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>إضافة مهمة نقاط</h3>
+          <form id="point-task-form" class="inline-form">
+            <label class="sr-only" for="point-task-name">اسم المهمة</label>
+            <input id="point-task-name" name="pointTaskName" type="text" inputmode="text" autocomplete="off" placeholder="مثال: حضور الاجتماع" />
+            <button type="submit" class="primary-btn">إضافة مهمة</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="table-wrapper">
+            <table class="points-table">
+              <thead id="students-table-head"></thead>
+              <tbody id="students-table-body"></tbody>
+            </table>
+          </div>
+          <div id="students-empty-state" class="empty-state"></div>
+        </div>
+      </section>
+
+      <section id="section-timeline" class="page-section" data-section="timeline" hidden aria-labelledby="timeline-title">
+        <div class="section-header">
+          <h2 id="timeline-title">الجدول الزمني</h2>
+          <p>سيتم إضافة الجدول الزمني لاحقًا.</p>
+        </div>
+        <div class="card">
+          <div class="empty-state">
+            <h3>لا يوجد جدول زمني بعد</h3>
+            <p>ستظهر هنا الخطوات المهمة للمبادرة لاحقًا.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-achievements" class="page-section" data-section="achievements" hidden aria-labelledby="achievements-title">
+        <div class="section-header">
+          <h2 id="achievements-title">الإنجازات</h2>
+          <p>سيتم إضافة الإنجازات لاحقًا.</p>
+        </div>
+        <div class="card">
+          <div class="empty-state">
+            <h3>لا توجد إنجازات بعد</h3>
+            <p>ستظهر هنا الإنجازات التي تحققها المبادرة.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-report" class="page-section" data-section="report" hidden aria-labelledby="report-title">
+        <div class="section-header">
+          <h2 id="report-title">لوحة الصدارة</h2>
+          <p>تابع ترتيب الأفراد أو الفرق بناءً على النقاط المجمعة من مهام النقاط الخاصة بكل نظام.</p>
+        </div>
+        <div class="card print-card">
+          <div class="leaderboard-actions">
+            <label class="leaderboard-selector" for="leaderboard-mode">
+              <span>نوع لوحة الصدارة</span>
+              <select id="leaderboard-mode" class="leaderboard-select">
+                <option value="individuals">الأفراد</option>
+                <option value="teams">الفرق</option>
+              </select>
+            </label>
+            <button id="print-leaderboard-btn" class="primary-btn" type="button">طباعة أو حفظ التقرير PDF</button>
+          </div>
+          <div class="table-wrapper leaderboard-table-wrapper">
+            <table class="leaderboard-table">
+              <thead id="leaderboard-head"></thead>
+              <tbody id="leaderboard-body"></tbody>
+            </table>
+          </div>
+          <div id="leaderboard-empty-state" class="empty-state"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
